@@ -1,0 +1,576 @@
+/* App 专属界面：iOS 原生风格（仅 IPA 内生效，网站不变） */
+:root{
+  --primary:#007aff; --bg:#f2f2f7; --card:#fff; --text:#000; --sub:#8a8a8e;
+  --sep:rgba(60,60,67,.12); --fill:#f2f2f7; --danger:#ff3b30;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#000; --card:#1c1c1e; --text:#fff; --sub:#98989f; --sep:rgba(84,84,88,.4); --fill:#2c2c2e; }
+}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg)!important; color:var(--text);
+  font-family:-apple-system,"SF Pro Text","PingFang SC",sans-serif!important;
+  padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 20px)!important;
+  min-height:100dvh;
+}
+.person-overlay{display:none!important}
+.container{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* 单页布局：生成 + 历史/收藏合并 */
+.main-section,.sidebar{position:static!important;width:auto!important;height:auto!important;margin:14px 0 0!important}
+.card{
+  background:var(--card)!important;border:none!important;border-radius:16px!important;
+  padding:16px!important;box-shadow:none!important;backdrop-filter:none!important;
+  height:auto!important;overflow:visible!important;margin-bottom:14px!important;
+}
+.card-title{display:none!important}
+.settings-row{display:flex!important;flex-direction:column!important;gap:0!important;flex-wrap:nowrap!important}
+.settings-left{display:flex;flex-direction:column;min-width:0!important}
+.options-panel{border-top:.5px solid var(--sep)!important;margin-top:16px!important;padding-top:16px!important;overflow:visible!important}
+
+/* 分段控制器（生成类型） */
+.settings-left>.form-group{margin:0!important}
+.settings-left>.form-group>label{display:none}
+.settings-left .checkbox-group{
+  display:flex;gap:2px;margin:0!important;padding:2px;background:var(--fill);border-radius:10px;flex-wrap:nowrap;
+}
+.settings-left .checkbox-item{
+  flex:1;justify-content:center;padding:7px 0;font-size:15px;font-weight:500;color:var(--text);
+  border-radius:8px;cursor:pointer;gap:0;
+}
+.settings-left .checkbox-item input{display:none}
+.settings-left .checkbox-item:has(input:checked){
+  background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);
+}
+
+/* 结果区 */
+.result-display{
+  background:var(--fill)!important;border:none!important;border-radius:14px;
+  min-height:104px;margin-top:16px!important;padding:18px 14px!important;
+  font-size:22px!important;font-weight:600;line-height:1.65;color:var(--text);
+  flex:none!important;
+}
+.result-line{border-radius:8px;padding:2px 8px}
+.result-line:active{background:rgba(0,122,255,.14)}
+
+/* 操作按钮 */
+.settings-left .actions{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:10px!important;margin-top:14px!important}
+.settings-left .actions .btn{padding:12px 4px!important;font-size:15px!important;border-radius:12px!important}
+#generate-btn{
+  grid-column:1/-1;height:52px;font-size:17px!important;font-weight:600;border-radius:14px!important;
+  background:var(--primary)!important;color:#fff!important;
+}
+#favorite-btn,#copy-btn,#export-btn{background:var(--fill)!important;color:var(--primary)!important;font-weight:500}
+#favorite-btn{color:var(--danger)!important}
+.btn{transition:opacity .15s!important}
+.btn:active{opacity:.55;transform:none!important}
+.btn:hover{transform:none!important;opacity:1}
+
+/* 选项区：分组列表 + 胶囊开关 */
+.form-group{margin-bottom:18px!important}
+.form-group>label,.form-group.compact label{font-size:13px!important;color:var(--sub);font-weight:500;margin-bottom:8px!important}
+.options-panel .checkbox-group{display:flex;flex-wrap:wrap;gap:8px;margin:0!important}
+.options-panel .checkbox-item{
+  padding:8px 14px;font-size:15px;color:var(--text);background:var(--fill);
+  border-radius:99px;cursor:pointer;gap:0;
+}
+.options-panel .checkbox-item input{display:none}
+.options-panel .checkbox-item:has(input:checked){background:var(--primary);color:#fff;font-weight:500}
+input[type="text"],input[type="number"],input[type="datetime-local"],select{
+  background:var(--fill)!important;border:none!important;border-radius:10px!important;
+  padding:11px 12px!important;font-size:16px!important;color:var(--text);
+  -webkit-appearance:none;appearance:none;
+}
+input:focus,select:focus{box-shadow:0 0 0 2px var(--primary)!important}
+.form-group.compact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.form-group.compact select,.form-group.compact input{width:auto}
+.input-group{display:flex;gap:10px;align-items:center}
+.input-group input[type="number"]{width:84px;flex:none;text-align:center}
+.input-group .btn{background:var(--primary)!important;color:#fff!important;border-radius:10px!important;padding:11px 22px!important;font-size:15px!important}
+.hint{font-size:13px;color:var(--sub);line-height:1.5}
+
+/* 历史 / 收藏页 */
+.sidebar .tabs{
+  display:flex;gap:2px;padding:2px;background:var(--fill);border-radius:10px;border-bottom:none!important;margin-bottom:8px!important;
+}
+.sidebar .tab{
+  flex:1;text-align:center;padding:7px 0!important;font-size:15px;font-weight:500;color:var(--text);
+  border-bottom:none!important;border-radius:8px;cursor:pointer;
+}
+.sidebar .tab.active{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.sidebar .tab-content{display:none}
+.sidebar .tab-content.active{display:flex!important;flex-direction:column}
+.history-list{list-style:none;max-height:none!important;overflow:visible!important}
+.history-item{
+  padding:13px 4px!important;border-bottom:.5px solid var(--sep)!important;
+  font-size:16px;color:var(--text);
+}
+.history-item:last-child{border-bottom:none!important}
+.icon-btn{width:34px;height:34px;font-size:17px}
+.sidebar .actions{display:flex;gap:10px;margin-top:16px!important;padding-top:0!important;border-top:none!important}
+.sidebar .actions .btn{flex:1;background:var(--fill)!important;color:var(--primary)!important;border-radius:12px!important;padding:12px 4px!important;font-size:15px!important}
+#clear-history,#clear-favorites{color:var(--danger)!important}
+.empty-note{text-align:center;color:var(--sub);font-size:15px;padding:44px 0}
+
+/* 测评弹窗：底部弹层 */
+.score-modal{background:rgba(0,0,0,.4)!important;align-items:flex-end!important;padding:0!important}
+.score-card{
+  background:var(--card)!important;color:var(--text);border-radius:20px 20px 0 0!important;
+  max-width:640px!important;padding:14px 20px calc(20px + env(safe-area-inset-bottom))!important;
+  max-height:88vh;
+}
+.score-card::before{content:"";display:block;width:36px;height:5px;border-radius:99px;background:var(--sep);margin:0 auto 14px}
+.score-total{color:var(--primary)!important}
+.score-bar{background:var(--fill)!important}
+.score-bar i{background:var(--primary)!important}
+.score-note{color:var(--sub)!important}
+#score-close{width:100%;height:50px;background:var(--primary)!important;color:#fff!important;border-radius:14px!important;font-size:16px!important;font-weight:600}
+
+/* 提示 Toast */
+.notification{
+  top:auto!important;right:auto!important;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px)!important;opacity:0;pointer-events:none;
+  background:rgba(40,40,42,.92)!important;color:#fff!important;border-radius:99px!important;
+  padding:11px 20px!important;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)!important;
+  transition:opacity .25s,transform .25s!important;white-space:nowrap;
+}
+.notification.show{transform:translate(-50%,0)!important;opacity:1}
+.notification.error{background:rgba(255,59,48,.94)!important}
+.notification.warning{background:rgba(255,149,0,.94)!important}
+.notification.info{background:rgba(0,122,255,.94)!important}
+
+/* iPhone 15 及以上适配（393pt 起，灵动岛 + 全面屏安全区） */
+@media (min-width:390px){
+  .container{padding:0 18px}
+  .card{border-radius:18px!important;padding:18px!important}
+  .result-display{min-height:118px;font-size:24px!important}
+  #generate-btn{height:54px;font-size:18px!important}
+  .settings-left .actions .btn{padding:13px 4px!important}
+  .options-panel .checkbox-item{padding:9px 15px}
+  .history-item{padding:14px 4px!important}
+}
+@media (min-width:430px){
+  .container{max-width:680px}
+  .result-display{font-size:26px!important}
+}
+
+/* 双生：移入姓名选项下方，开关展开 */
+.pair-section{border-top:.5px solid var(--sep);margin-top:18px;padding-top:16px}
+.pair-row{display:flex;align-items:center;justify-content:space-between}
+.pair-row .pair-title{font-size:16px;font-weight:600;color:var(--text)}
+.pair-row .pair-sub{font-size:13px;color:var(--sub);margin-top:2px}
+.pair-switch{position:relative;width:51px;height:31px;flex:none;cursor:pointer}
+.pair-switch input{display:none}
+.pair-switch i{
+  position:absolute;inset:0;border-radius:99px;background:#e9e9ea;transition:background .25s;
+}
+.pair-switch i::after{
+  content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s;
+}
+.pair-switch input:checked + i{background:#34c759}
+.pair-switch input:checked + i::after{transform:translateX(20px)}
+#pair-options{margin-top:16px}
+@media (prefers-color-scheme:dark){ .pair-switch i{background:#39393d} }
+
+/* 主题手动覆盖（设置里选） */
+:root[data-theme="dark"]{ --bg:#000; --card:#1c1c1e; --text:#fff; --sub:#98989f; --sep:rgba(84,84,88,.4); --fill:#2c2c2e; }
+:root[data-theme="light"]{ --bg:#f2f2f7; --card:#fff; --text:#000; --sub:#8a8a8e; --sep:rgba(60,60,67,.12); --fill:#f2f2f7; }
+:root[data-theme="dark"] .pair-switch i{background:#39393d}
+:root[data-theme="light"] .pair-switch i{background:#e9e9ea}
+
+/* 右上角历史/收藏图标按钮 */
+body{padding-top:calc(env(safe-area-inset-top) + 60px)!important}
+.history-fab{
+  position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:16px;z-index:900;
+  width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--card);color:var(--primary);
+  box-shadow:0 2px 10px rgba(0,0,0,.16),0 0 0 .5px var(--sep);
+  display:flex;align-items:center;justify-content:center;
+}
+.history-fab:active{opacity:.6}
+.history-fab svg{width:22px;height:22px}
+
+/* 底部弹层（历史/收藏、设置共用） */
+.sheet-overlay{
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.sheet-overlay.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:82dvh;overflow-y:auto;
+  background:var(--bg);border-radius:20px 20px 0 0;
+  padding:10px 16px calc(env(safe-area-inset-bottom) + 18px);
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.32,.72,.35,1);
+}
+.sheet-overlay.open .sheet{transform:none}
+.sheet-grabber{width:38px;height:5px;border-radius:99px;background:var(--sub);opacity:.45;margin:2px auto 12px}
+.sheet-title{font-size:19px;font-weight:700;color:var(--text);text-align:center;margin-bottom:14px}
+.sheet .sidebar{margin:0!important}
+.sheet .sidebar .card{margin-bottom:0!important}
+
+/* 设置按钮与生成并排 */
+#generate-btn{grid-column:1/3}
+#settings-btn{
+  grid-column:3;height:52px;font-size:16px!important;font-weight:600;border-radius:14px!important;
+  background:var(--fill)!important;color:var(--text)!important;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+#settings-btn svg{width:19px;height:19px}
+@media (min-width:390px){ #settings-btn{height:54px} }
+
+/* 设置弹层内容 */
+.settings-card{background:var(--card);border-radius:16px;padding:6px 16px;margin-bottom:14px}
+.settings-row-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 0;border-bottom:.5px solid var(--sep);font-size:16px;color:var(--text);
+}
+.settings-row-item:last-child{border-bottom:none}
+.theme-seg{display:flex;gap:2px;padding:2px;background:var(--fill);border-radius:10px}
+.theme-seg button{
+  border:none;background:transparent;color:var(--text);font-size:14px;font-weight:500;
+  padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;
+}
+.theme-seg button.active{background:var(--card);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.settings-danger{color:var(--danger);background:none;border:none;font-size:16px;cursor:pointer;padding:0;font-family:inherit}
+.settings-danger.armed{font-weight:700}
+.settings-note{font-size:13px;color:var(--sub);text-align:center;line-height:1.7}
+
+/* v1.7：底部标签栏 生成/设置，设置成独立页面 */
+#generate-btn{grid-column:1/-1}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+.app-tab-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;
+  padding:6px 0 env(safe-area-inset-bottom);
+  background:color-mix(in srgb, var(--card) 82%, transparent);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:.5px solid var(--sep);
+}
+.app-tab-bar button{
+  flex:1;background:none;border:none;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:4px 0 2px;color:var(--sub);font-size:11px;font-weight:500;
+}
+.app-tab-bar button svg{width:25px;height:25px}
+.app-tab-bar button.active{color:var(--primary)}
+.settings-page{display:none;margin-top:14px}
+body[data-view="settings"] .settings-page{display:block}
+body[data-view="settings"] .main-section{display:none!important}
+body[data-view="settings"] .history-fab{display:none}
+body[data-view="settings"]{padding-top:calc(env(safe-area-inset-top) + 16px)!important}
+:root[data-result-size="small"] .result-display{font-size:18px!important}
+:root[data-result-size="large"] .result-display{font-size:28px!important}
+
+/* 关于：点击才显示版本号 */
+.about-row{cursor:pointer}
+.about-right{display:flex;align-items:center;gap:6px;color:var(--sub)}
+.about-version{font-size:15px;opacity:0;transition:opacity .2s}
+.about-row.open .about-version{opacity:1}
+.about-chevron{width:16px;height:16px;transition:transform .2s}
+.about-row.open .about-chevron{transform:rotate(90deg)}
+
+/* 壁纸 */
+body{background-size:cover;background-position:center;background-attachment:fixed}
+.settings-action{
+  color:var(--primary);background:none;border:none;font-size:16px;font-weight:500;
+  cursor:pointer;padding:0;font-family:inherit;white-space:nowrap;
+}
+.wallpaper-url-row input{
+  flex:1;min-width:0;border:none;background:var(--fill);border-radius:10px;
+  padding:10px 12px;font-size:15px;color:var(--text);font-family:inherit;outline:none;
+}
+.wallpaper-layer{
+  position:fixed;inset:0;z-index:0;display:none;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.container{position:relative;z-index:1}
+
+/* 分卡片透明度 */
+:root{--alpha-main:100%;--alpha-settings:100%;--alpha-tabbar:82%;
+  --blur-main:18px;--blur-settings:18px;--blur-tabbar:18px}
+.main-section .card{
+  background:color-mix(in srgb, var(--card) var(--alpha-main), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-main));backdrop-filter:blur(var(--blur-main));
+}
+.settings-card{
+  background:color-mix(in srgb, var(--card) var(--alpha-settings), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-settings));backdrop-filter:blur(var(--blur-settings));
+}
+.result-display{
+  background:color-mix(in srgb, var(--fill) var(--alpha-main), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-main));backdrop-filter:blur(var(--blur-main));
+}
+.app-tab-bar{
+  background:color-mix(in srgb, var(--card) var(--alpha-tabbar), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-tabbar));backdrop-filter:blur(var(--blur-tabbar));
+}
+.alpha-tabs{display:flex;gap:8px;padding:14px 0 4px;overflow-x:auto}
+.alpha-tabs button{
+  border:none;background:var(--fill);color:var(--text);font-family:inherit;
+  font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;
+}
+.alpha-tabs button.active{background:var(--text);color:var(--card);font-weight:600}
+.alpha-slider-row{padding-top:2px}
+#card-alpha{flex:1;max-width:none;width:100%;accent-color:var(--primary);height:32px}
+
+/* v2.5：壁纸下卡片透明度以分卡片设置为准，底栏透出壁纸 */
+body.has-wallpaper .main-section .card{
+  background:color-mix(in srgb, var(--card) var(--alpha-main), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-main));backdrop-filter:blur(var(--blur-main));
+}
+body.has-wallpaper .settings-card{
+  background:color-mix(in srgb, var(--card) var(--alpha-settings), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-settings));backdrop-filter:blur(var(--blur-settings));
+}
+.wallpaper-layer{height:100dvh}
+
+/* 功能按钮透明度 */
+:root{--alpha-buttons:100%;--blur-buttons:18px}
+#favorite-btn,#copy-btn,#export-btn,
+.options-panel .checkbox-item:not(:has(input:checked)),
+.options-panel select,.options-panel input[type="text"],.options-panel input[type="number"],
+.settings-left .checkbox-group{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-buttons));backdrop-filter:blur(var(--blur-buttons));
+}
+#generate-btn{
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-buttons));backdrop-filter:blur(var(--blur-buttons));
+}
+.options-panel .checkbox-item:has(input:checked){
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;
+}
+.settings-left .checkbox-item:has(input:checked){
+  background:color-mix(in srgb, var(--card) var(--alpha-buttons), transparent)!important;
+}
+
+/* 选项收缩/展开 */
+.options-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  background:none;border:none;border-top:.5px solid var(--sep);
+  margin-top:16px;padding:14px 2px 2px;cursor:pointer;font-family:inherit;
+  font-size:16px;font-weight:600;color:var(--text);
+}
+.options-toggle svg{width:18px;height:18px;color:var(--sub);transition:transform .25s}
+.options-toggle.collapsed svg{transform:rotate(-90deg)}
+.options-panel{border-top:none!important;margin-top:0!important}
+
+/* 历史按钮/批量按钮/设置按钮透明度；批量改白色 */
+.history-fab{
+  background:color-mix(in srgb, var(--card) var(--alpha-buttons), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-buttons));backdrop-filter:blur(var(--blur-buttons));
+}
+#batch-generate,#name-batch-generate,#password-batch-generate,#pair-batch-generate{
+  background:color-mix(in srgb, var(--card) var(--alpha-buttons), transparent)!important;
+  color:var(--primary)!important;font-weight:600;
+  -webkit-backdrop-filter:blur(var(--blur-buttons));backdrop-filter:blur(var(--blur-buttons));
+}
+.theme-seg,.alpha-tabs button:not(.active){
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent);
+}
+.alpha-tabs button.active{
+  background:color-mix(in srgb, var(--text) var(--alpha-buttons), transparent);
+}
+.settings-action,.settings-danger{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent);
+  padding:7px 14px;border-radius:99px;
+}
+.wallpaper-url-row input{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent);
+}
+
+/* 选项组折叠 */
+.group-fold-label{cursor:pointer;display:flex!important;align-items:center;gap:4px}
+.group-chevron{display:inline-block;color:var(--sub);font-size:17px;line-height:1;
+  transform:rotate(90deg);transition:transform .25s}
+.group-collapsed .group-chevron{transform:rotate(0deg)}
+
+/* 生成页透明度分 5 部分：主区域/平台预设/账号类型/中文风格/其他选项 */
+:root{--alpha-preset:100%;--alpha-type:100%;--alpha-style:100%;--alpha-other:100%;
+  --blur-preset:18px;--blur-type:18px;--blur-style:18px;--blur-other:18px}
+.options-panel .form-group{border-radius:16px;padding:12px;margin-bottom:10px}
+.options-panel .form-group[data-ag="preset"]{--group-alpha:var(--alpha-preset);
+  background:color-mix(in srgb, var(--card) var(--alpha-preset), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-preset));backdrop-filter:blur(var(--blur-preset))}
+.options-panel .form-group[data-ag="type"]{--group-alpha:var(--alpha-type);
+  background:color-mix(in srgb, var(--card) var(--alpha-type), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-type));backdrop-filter:blur(var(--blur-type))}
+.options-panel .form-group[data-ag="style"]{--group-alpha:var(--alpha-style);
+  background:color-mix(in srgb, var(--card) var(--alpha-style), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-style));backdrop-filter:blur(var(--blur-style))}
+.options-panel .form-group[data-ag="other"]{--group-alpha:var(--alpha-other);
+  background:color-mix(in srgb, var(--card) var(--alpha-other), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-other));backdrop-filter:blur(var(--blur-other))}
+.options-panel .checkbox-item:not(:has(input:checked)),
+.options-panel select,.options-panel input[type="text"],.options-panel input[type="number"]{
+  background:color-mix(in srgb, var(--fill) var(--group-alpha,100%), transparent)!important;
+}
+.options-panel .checkbox-item:has(input:checked){
+  background:color-mix(in srgb, var(--primary) var(--group-alpha,100%), transparent)!important;
+}
+#batch-generate,#name-batch-generate,#password-batch-generate,#pair-batch-generate{
+  background:color-mix(in srgb, var(--card) var(--group-alpha,100%), transparent)!important;
+}
+#generate-btn{background:color-mix(in srgb, var(--primary) var(--alpha-main), transparent)!important}
+#favorite-btn,#copy-btn,#export-btn,.history-fab{
+  background:color-mix(in srgb, var(--fill) var(--alpha-main), transparent)!important;
+}
+.history-fab{background:color-mix(in srgb, var(--card) var(--alpha-main), transparent)!important}
+.settings-left .checkbox-group,.theme-seg,.alpha-tabs button:not(.active),
+.settings-action,.settings-danger,.wallpaper-url-row input{
+  background:color-mix(in srgb, var(--fill) var(--alpha-settings), transparent);
+}
+.alpha-tabs button.active{background:color-mix(in srgb, var(--text) var(--alpha-settings), transparent)}
+
+/* 平台预设胶囊 */
+.preset-chip{cursor:pointer}
+
+/* 功能按钮透明度独立控制所有按钮/胶囊 */
+.options-panel .checkbox-item:not(:has(input:checked)),
+.options-panel select,.options-panel input[type="text"],.options-panel input[type="number"]{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;
+}
+.options-panel .checkbox-item:has(input:checked){
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;
+}
+#batch-generate,#name-batch-generate,#password-batch-generate,#pair-batch-generate{
+  background:color-mix(in srgb, var(--card) var(--alpha-buttons), transparent)!important;
+}
+#generate-btn{background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important}
+#favorite-btn,#copy-btn,#export-btn{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;
+}
+.history-fab{background:color-mix(in srgb, var(--card) var(--alpha-buttons), transparent)!important}
+.settings-left .checkbox-group,.theme-seg,.alpha-tabs button:not(.active),
+.settings-action,.settings-danger,.wallpaper-url-row input{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent);
+}
+.alpha-tabs button.active{background:color-mix(in srgb, var(--text) var(--alpha-buttons), transparent)}
+
+/* 平台预设组不要方框底 */
+.options-panel .form-group[data-ag="preset"]{
+  background:transparent!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:2px 0;margin-bottom:6px;
+}
+
+/* 平台预设下拉框彻底隐藏；选中胶囊蓝底 */
+#account-preset{display:none!important}
+.options-panel .preset-chip.preset-active{
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;color:#fff!important;
+}
+/* 设置卡片功能按钮透明 */
+.settings-action,.settings-danger,.theme-seg,.alpha-tabs button:not(.active),.wallpaper-url-row input{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;
+}
+.alpha-tabs button.active{background:color-mix(in srgb, var(--text) var(--alpha-buttons), transparent)!important}
+/* 选项组标题与胶囊文字黑色 */
+.options-panel .form-group > label{color:var(--text)!important}
+.options-panel .checkbox-item{color:var(--text)}
+.options-panel .checkbox-item:has(input:checked){color:#fff}
+.group-chevron{color:var(--text)}
+/* 历史/收藏顶部按钮间距 */
+.tab-content .actions{margin:0 0 12px}
+
+/* 预设胶囊文字黑色、选中蓝底白字；预设组与其它组左对齐 */
+.options-panel .checkbox-group .preset-chip{color:var(--text)!important}
+.options-panel .checkbox-group .preset-chip.preset-active{
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;
+  color:#fff!important;
+}
+.options-panel .form-group[data-ag="preset"]{padding:2px 12px}
+
+/* 主区域透明度只管顶部区（分段+结果+按钮），功能选项区不跟随 */
+.main-section .card{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;padding:0!important;
+}
+.settings-left{
+  background:color-mix(in srgb, var(--card) var(--alpha-main), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-main));backdrop-filter:blur(var(--blur-main));
+  border-radius:20px;padding:18px;
+}
+.options-toggle{margin-top:14px;padding:12px 18px 2px}
+.options-panel{padding:6px 6px 0}
+/* 平台预设透明度管预设胶囊 */
+.options-panel .checkbox-group .preset-chip{
+  background:color-mix(in srgb, var(--fill) var(--alpha-preset), transparent)!important;
+}
+.options-panel .checkbox-group .preset-chip.preset-active{
+  background:color-mix(in srgb, var(--primary) var(--alpha-preset), transparent)!important;
+}
+
+/* 功能选项与平台预设也加白条，和其它组一致 */
+.options-toggle{
+  background:color-mix(in srgb, var(--card) var(--alpha-other), transparent);
+  -webkit-backdrop-filter:blur(var(--blur-other));backdrop-filter:blur(var(--blur-other));
+  border:none;border-radius:16px;padding:16px 18px;margin:14px 6px 10px;width:calc(100% - 12px);
+}
+.options-panel .form-group[data-ag="preset"]{
+  background:color-mix(in srgb, var(--card) var(--alpha-preset), transparent)!important;
+  -webkit-backdrop-filter:blur(var(--blur-preset));backdrop-filter:blur(var(--blur-preset));
+  padding:12px;
+}
+.options-panel .checkbox-group .preset-chip{
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;
+}
+.options-panel .checkbox-group .preset-chip.preset-active{
+  background:color-mix(in srgb, var(--primary) var(--alpha-buttons), transparent)!important;
+}
+
+/* 历史/收藏搜索框 */
+.history-search{
+  width:100%;box-sizing:border-box;border:none;outline:none;
+  background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent);
+  border-radius:12px;padding:10px 14px;font-size:16px;font-family:inherit;
+  color:var(--text);margin-bottom:12px;
+}
+.result-line{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* 收藏按钮已收藏状态；导入名字列表 */
+#favorite-btn.fav-done{color:#fff!important;background:color-mix(in srgb, #ff3b30 var(--alpha-buttons), transparent)!important}
+.imported-list li{display:flex;align-items:center;justify-content:space-between}
+.imported-del{border:none;background:none;color:#ff3b30;font-size:14px;font-family:inherit;cursor:pointer;padding:6px 2px}
+.imported-empty{text-align:center;color:var(--sub);padding:24px 0}
+
+/* 收藏心：未收藏空心，收藏后实心红 */
+#favorite-btn svg{fill:none;stroke:currentColor;stroke-width:2}
+#favorite-btn.fav-done{background:color-mix(in srgb, var(--fill) var(--alpha-buttons), transparent)!important;color:#ff3b30!important}
+#favorite-btn.fav-done svg{fill:#ff3b30;stroke:#ff3b30}
+/* 隐藏的触感开关 */
+.haptic-switch{position:fixed;left:-100px;top:-100px;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* 折叠栏与功能选项栏对齐 */
+.options-toggle{margin:14px 0 10px;width:100%}
+.options-panel{padding:0}
+.options-panel .form-group{margin-left:0;margin-right:0}
+/* 历史列表红心实心 */
+.icon-btn.favorite svg{fill:none;stroke:currentColor;stroke-width:2}
+.icon-btn.favorite[aria-label="取消收藏"]{color:#ff3b30}
+.icon-btn.favorite[aria-label="取消收藏"] svg{fill:#ff3b30;stroke:#ff3b30}
+
+/* 文字与折叠栏统一左对齐 */
+.options-toggle{padding-left:18px;padding-right:18px}
+.options-panel .form-group{padding-left:18px;padding-right:18px}
+/* 设置数字可输入 */
+.editable-value{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.editable-input{width:64px;border:none;outline:none;background:var(--fill);border-radius:8px;
+  padding:4px 8px;font-size:15px;font-family:inherit;color:var(--text);text-align:right}
+
+/* 折叠条文字统一大小/粗细/左距 */
+.options-toggle,.options-toggle span{font-size:17px!important;font-weight:600!important}
+.options-panel .form-group{padding-left:18px!important;padding-right:18px!important}
+.options-panel .form-group label,.options-panel .group-fold-label{font-size:17px!important;font-weight:600!important}
+
+/* 折叠标题小字不粗，箭头统一右对齐 */
+.options-toggle,.options-toggle span{font-size:15px!important;font-weight:400!important}
+.options-panel .form-group label,.options-panel .group-fold-label{font-size:15px!important;font-weight:400!important}
+.group-fold-label{display:flex!important;align-items:center;width:100%}
+.group-chevron{margin-left:auto;color:#8e8e93;font-size:18px;line-height:1}
+
+/* 设置折叠卡 */
+.fold-header{cursor:pointer}
+.fold-chevron{color:#8e8e93;font-size:20px;line-height:1;transition:transform .2s}
+.fold-header.open .fold-chevron{transform:rotate(90deg)}
